@@ -1,6 +1,6 @@
 # Icon Launcher
 
-Add a customizable icon to the top bar that executes a command when clicked.
+Add customizable icons to the top bar that execute a command when clicked.
 
 ![Screen Example](/.github/screen.png)
 
@@ -20,7 +20,7 @@ Building requires `gnome-extensions` (part of GNOME Shell) and `gettext`.
 
 ## Configuration
 
-Open extension preferences to customize:
+Open extension preferences to add or remove icons. Each one has its own:
 
 - Command to execute
 - Icon (PNG or SVG file)
@@ -29,7 +29,7 @@ Open extension preferences to customize:
 - Icon location (0-100)
 - Icon margin (left/right)
 
-By default, clicking the icon opens the GNOME app grid.
+By default, clicking an icon opens the GNOME app grid.
 
 ## Development
 
