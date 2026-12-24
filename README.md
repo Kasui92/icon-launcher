@@ -21,6 +21,8 @@ cd icon-launcher
 make install
 ```
 
+Building requires `gnome-extensions` (part of GNOME Shell) and `gettext`.
+
 ## Configuration
 
 Open extension preferences to customize:
@@ -37,18 +39,12 @@ By default, clicking the icon opens the GNOME app grid.
 ## Development
 
 ```bash
-make dev        # Install without enabling
-make enable     # Enable extension
-make disable    # Disable extension
-```
-
-## Commands
-
-```bash
-make install    # Install and enable
-make uninstall  # Remove extension
-make build      # Create .zip package
-make clean      # Remove build files
+make build      # Create the .zip package
+make install    # Build and install; log out and back in to load it
+make enable     # Enable the extension
+make disable    # Disable the extension
+make uninstall  # Remove the extension
+make clean      # Delete the .zip package
 ```
 
 ## License
