@@ -1,28 +1,27 @@
 # Icon Launcher
 
-Add a customizable icon to the topbar that executes a command when clicked.
-
-<div style="text-align: center">
+Add a customizable icon to the top bar that executes a command when clicked.
 
 ![Screen Example](/.github/screen.png)
-
-</div>
 
 It can be useful for opening alternative launchers (such as `rofi`, `wofi`, `walker`, etc.) or triggering utility commands. It’s highly customizable.
 
 ## Installation
 
-- Download from the [Gnome Extension Website](https://extensions.gnome.org/extension/9134/icon-launcher/)
-- Built by yourself:
+Install it from [GNOME Extensions](https://extensions.gnome.org/extension/9134/icon-launcher/), or build it yourself:
+
 ```bash
 git clone https://github.com/Kasui92/icon-launcher.git
 cd icon-launcher
 make install
 ```
 
+Building requires `gnome-extensions` (part of GNOME Shell) and `gettext`.
+
 ## Configuration
 
 Open extension preferences to customize:
+
 - Command to execute
 - Icon (PNG or SVG file)
 - Icon size
@@ -35,18 +34,12 @@ By default, clicking the icon opens the GNOME app grid.
 ## Development
 
 ```bash
-make dev        # Install without enabling
-make enable     # Enable extension
-make disable    # Disable extension
-```
-
-## Commands
-
-```bash
-make install    # Install and enable
-make uninstall  # Remove extension
-make build      # Create .zip package
-make clean      # Remove build files
+make build      # Create the .zip package
+make install    # Build and install; log out and back in to load it
+make enable     # Enable the extension
+make disable    # Disable the extension
+make uninstall  # Remove the extension
+make clean      # Delete the .zip package
 ```
 
 ## License

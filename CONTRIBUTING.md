@@ -1,5 +1,9 @@
 # Contributing
 
+## Code
+
+The code follows the [GJS style guide](https://gjs.guide/guides/gjs/style-guide.html). Format it with `npx prettier --write .`.
+
 ## Translations
 
 Translations live in `po/` and require `gettext`.

@@ -1,25 +1,2 @@
-# Build artifacts
 *.shell-extension.zip
-build/
-
-# Compiled schemas
 schemas/gschemas.compiled
-
-# IDE and editor files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Temporary files
-*.tmp
-*.bak
-
-# Compiled translations
-locale/
-*.mo
