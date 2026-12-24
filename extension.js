@@ -8,6 +8,8 @@ import * as Util from 'resource:///org/gnome/shell/misc/util.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 
+import {DEFAULT_LAUNCHER, getLauncherSettings} from './launcherSettings.js';
+
 class LauncherButton extends PanelMenu.Button {
     static {
         GObject.registerClass(this);
@@ -99,46 +101,100 @@ class LauncherButton extends PanelMenu.Button {
     }
 }
 
+function getRole(id) {
+    // Extensions that rearrange the top bar know the default icon by this role
+    if (id === DEFAULT_LAUNCHER) {
+        return 'icon-launcher';
+    }
+
+    return `icon-launcher-${id}`;
+}
+
 export default class IconLauncherExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._settings.connectObject(
-            'changed::panel-position',
-            () => this._moveButton(),
-            'changed::location',
-            () => this._moveButton(),
+            'changed::launchers',
+            () => this._reloadButtons(),
             this
         );
 
-        this._addButton();
+        this._addButtons();
     }
 
     disable() {
         this._settings.disconnectObject(this);
         this._settings = null;
 
-        this._button.destroy();
-        this._button = null;
+        this._removeButtons();
     }
 
-    _addButton() {
-        this._button = new LauncherButton(
-            this.metadata.name,
-            `${this.path}/icon.png`,
-            this._settings
-        );
+    _addButtons() {
+        // Icons sharing a location line up in the order of the list
+        const nextLocations = {left: 0, center: 0, right: 0};
 
-        Main.panel.addToStatusArea(
-            'icon-launcher',
-            this._button,
-            this._settings.get_int('location'),
-            this._settings.get_string('panel-position')
-        );
+        this._buttons = [];
+
+        for (const {role, settings} of this._getLaunchers()) {
+            const position = settings.get_string('panel-position');
+            const location = Math.max(
+                settings.get_int('location'),
+                nextLocations[position]
+            );
+            nextLocations[position] = location + 1;
+
+            const button = this._createButton(settings);
+            Main.panel.addToStatusArea(role, button, location, position);
+            this._buttons.push(button);
+        }
+    }
+
+    _removeButtons() {
+        for (const button of this._buttons) {
+            button.destroy();
+        }
+
+        this._buttons = null;
     }
 
     // The panel can only place a button when adding it
-    _moveButton() {
-        this._button.destroy();
-        this._addButton();
+    _reloadButtons() {
+        this._removeButtons();
+        this._addButtons();
+    }
+
+    _getLaunchers() {
+        const ids = this._settings.get_strv('launchers');
+        const launchers = ids.map(id => {
+            return {
+                role: getRole(id),
+                settings: getLauncherSettings(this, id),
+            };
+        });
+
+        return launchers.sort((first, second) => {
+            const firstLocation = first.settings.get_int('location');
+            const secondLocation = second.settings.get_int('location');
+
+            return firstLocation - secondLocation;
+        });
+    }
+
+    _createButton(settings) {
+        const button = new LauncherButton(
+            this.metadata.name,
+            `${this.path}/icon.png`,
+            settings
+        );
+
+        settings.connectObject(
+            'changed::panel-position',
+            () => this._reloadButtons(),
+            'changed::location',
+            () => this._reloadButtons(),
+            button
+        );
+
+        return button;
     }
 }

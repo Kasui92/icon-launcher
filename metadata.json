@@ -1,6 +1,6 @@
 {
     "name": "Icon Launcher",
-    "description": "Add a customizable icon to the top bar that executes a command when clicked.",
+    "description": "Add customizable icons to the top bar that execute a command when clicked.",
     "uuid": "icon-launcher@omakasui.org",
     "shell-version": ["46", "47", "48", "49", "50", "51"],
     "url": "https://github.com/Kasui92/icon-launcher",

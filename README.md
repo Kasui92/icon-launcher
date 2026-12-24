@@ -1,47 +1,32 @@
 # Icon Launcher
 
-Add a customizable icon to the top bar that executes a command when clicked.
+GNOME Shell extension that adds customizable icons to the top bar. Each icon runs a command when clicked.
 
-![Screen Example](/.github/screen.png)
+![Icons in the top bar](.github/screen.png)
 
-It can be useful for opening alternative launchers (such as `rofi`, `wofi`, `walker`, etc.) or triggering utility commands. It’s highly customizable.
+Install it from [GNOME Extensions](https://extensions.gnome.org/extension/9134/icon-launcher/) or build it from source.
 
-## Installation
+## Settings
 
-Install it from [GNOME Extensions](https://extensions.gnome.org/extension/9134/icon-launcher/), or build it yourself:
+Add as many icons as you need, each with its own image, command, size and position. Without a command, an icon opens the app grid.
 
-```bash
-git clone https://github.com/Kasui92/icon-launcher.git
-cd icon-launcher
-make install
-```
-
-Building requires `gnome-extensions` (part of GNOME Shell) and `gettext`.
-
-## Configuration
-
-Open extension preferences to customize:
-
-- Command to execute
-- Icon (PNG or SVG file)
-- Icon size
-- Icon position (left/center/right)
-- Icon location (0-100)
-- Icon margin (left/right)
-
-By default, clicking the icon opens the GNOME app grid.
+![Extension preferences](.github/settings.png)
 
 ## Development
 
+Building requires `make`, `gettext` and `gnome-extensions` (part of GNOME Shell).
+
 ```bash
-make build      # Create the .zip package
 make install    # Build and install; log out and back in to load it
 make enable     # Enable the extension
 make disable    # Disable the extension
 make uninstall  # Remove the extension
+make build      # Create the .zip package
 make clean      # Delete the .zip package
 ```
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for code style and translations.
+
 ## License
 
-MIT License - see [LICENSE](LICENSE) file for details.
+[MIT](LICENSE)

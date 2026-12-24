@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <!--
+    Every icon but the default one, which uses the main schema: keep the keys of the two in sync.
+    Sharing them through "extends" would hide them from the gsettings command on Ubuntu 24.04.
+  -->
+  <schema id="org.gnome.shell.extensions.icon-launcher.launcher">
+    <key name="custom-icon-path" type="s">
+      <default>''</default>
+      <summary>Custom icon path</summary>
+      <description>Path to custom icon file (PNG or SVG). Leave empty to use default icon.</description>
+    </key>
+    <key name="custom-command" type="s">
+      <default>''</default>
+      <summary>Custom command</summary>
+      <description>Command to execute when clicking the icon. Leave empty to open app grid.</description>
+    </key>
+    <key name="icon-size" type="i">
+      <default>14</default>
+      <summary>Icon size</summary>
+      <description>Size of the icon in pixels</description>
+      <range min="8" max="32"/>
+    </key>
+    <key name="panel-position" type="s">
+      <default>'left'</default>
+      <summary>Panel position</summary>
+      <description>Position of the icon in the top bar (left, center, or right)</description>
+      <choices>
+        <choice value='left'/>
+        <choice value='center'/>
+        <choice value='right'/>
+      </choices>
+    </key>
+    <key name="location" type="i">
+      <default>0</default>
+      <summary>Location</summary>
+      <description>Adjust the icon location within the selected panel position</description>
+      <range min="0" max="100"/>
+    </key>
+    <key name="margin-left" type="i">
+      <default>14</default>
+      <summary>Left margin</summary>
+      <description>Left margin of the icon in pixels</description>
+      <range min="0" max="50"/>
+    </key>
+    <key name="margin-right" type="i">
+      <default>0</default>
+      <summary>Right margin</summary>
+      <description>Right margin of the icon in pixels</description>
+      <range min="0" max="50"/>
+    </key>
+  </schema>
+</schemalist>

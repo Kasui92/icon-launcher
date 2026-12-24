@@ -1,11 +1,14 @@
 import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 
 import {
     ExtensionPreferences,
     gettext as _,
 } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+
+import {getLauncherSettings} from './launcherSettings.js';
 
 Gio._promisify(Gtk.FileDialog.prototype, 'open');
 
@@ -16,12 +19,104 @@ export default class IconLauncherPreferences extends ExtensionPreferences {
         const settings = this.getSettings();
 
         const page = new Adw.PreferencesPage();
-        page.add(createIconGroup(settings));
-        page.add(createCommandGroup(settings));
-        page.add(createPositionGroup(settings));
-        page.add(createResetGroup(settings));
+        page.add(createLaunchersGroup(this, settings));
+        page.add(createResetGroup(this, settings));
         window.add(page);
     }
+}
+
+function createLaunchersGroup(preferences, settings) {
+    const addButton = new Gtk.Button({
+        iconName: 'list-add-symbolic',
+        tooltipText: _('Add Icon'),
+        valign: Gtk.Align.CENTER,
+        cssClasses: ['flat'],
+    });
+    addButton.connect('clicked', () => {
+        const ids = settings.get_strv('launchers');
+        ids.push(GLib.uuid_string_random());
+        settings.set_strv('launchers', ids);
+    });
+
+    const group = new Adw.PreferencesGroup({
+        title: _('Icons'),
+        description: _('Each icon in the top bar has its own settings'),
+        headerSuffix: addButton,
+    });
+    let rows = [];
+
+    const syncRows = () => {
+        for (const row of rows) {
+            group.remove(row);
+        }
+
+        rows = settings.get_strv('launchers').map((id, index) => {
+            const title = _('Icon %d').format(index + 1);
+            return createLauncherRow(preferences, settings, id, title);
+        });
+
+        for (const row of rows) {
+            group.add(row);
+        }
+    };
+
+    syncRows();
+    settings.connect('changed::launchers', syncRows);
+
+    return group;
+}
+
+function createLauncherRow(preferences, settings, id, title) {
+    const launcherSettings = getLauncherSettings(preferences, id);
+    const isOnlyIcon = settings.get_strv('launchers').length === 1;
+
+    const removeButton = new Gtk.Button({
+        iconName: 'user-trash-symbolic',
+        tooltipText: _('Remove Icon'),
+        valign: Gtk.Align.CENTER,
+        cssClasses: ['flat'],
+        // Without any icon the extension would look broken
+        sensitive: !isOnlyIcon,
+    });
+    removeButton.connect('clicked', () => {
+        const ids = settings.get_strv('launchers');
+        ids.splice(ids.indexOf(id), 1);
+        settings.set_strv('launchers', ids);
+        resetLauncher(launcherSettings);
+    });
+
+    const row = new Adw.ActionRow({
+        title,
+        activatable: true,
+        subtitleLines: 1,
+        // Commands can contain characters like & and <
+        useMarkup: false,
+    });
+    row.add_suffix(removeButton);
+    row.add_suffix(new Gtk.Image({iconName: 'go-next-symbolic'}));
+    row.connect('activated', () => {
+        row.root.push_subpage(createLauncherPage(title, launcherSettings));
+    });
+    launcherSettings.bind(
+        'custom-command',
+        row,
+        'subtitle',
+        Gio.SettingsBindFlags.GET
+    );
+
+    return row;
+}
+
+function createLauncherPage(title, settings) {
+    const page = new Adw.PreferencesPage();
+    page.add(createIconGroup(settings));
+    page.add(createCommandGroup(settings));
+    page.add(createPositionGroup(settings));
+
+    const toolbarView = new Adw.ToolbarView({content: page});
+    toolbarView.add_top_bar(new Adw.HeaderBar());
+
+    return new Adw.NavigationPage({title, child: toolbarView});
 }
 
 function createIconGroup(settings) {
@@ -118,21 +213,27 @@ function createPositionGroup(settings) {
     return group;
 }
 
-function createResetGroup(settings) {
+function createResetGroup(preferences, settings) {
     const resetButton = new Gtk.Button({
         label: _('Reset'),
         valign: Gtk.Align.CENTER,
         cssClasses: ['destructive-action'],
     });
     resetButton.connect('clicked', () => {
-        for (const key of settings.settingsSchema.list_keys()) {
-            settings.reset(key);
+        const ids = settings.get_strv('launchers');
+        settings.reset('launchers');
+
+        for (const id of ids) {
+            resetLauncher(getLauncherSettings(preferences, id));
         }
+
+        // The default icon comes back even if it had been removed
+        resetLauncher(settings);
     });
 
     return new Adw.PreferencesGroup({
         title: _('Reset Preferences'),
-        description: _('Clear all custom settings and restore default values'),
+        description: _('Go back to a single icon with default settings'),
         headerSuffix: resetButton,
     });
 }
@@ -184,6 +285,15 @@ function createClearButton(settings, key, tooltip) {
     button.connect('clicked', () => settings.reset(key));
 
     return button;
+}
+
+function resetLauncher(settings) {
+    for (const key of settings.settingsSchema.list_keys()) {
+        // The default icon shares its schema with the list of icons
+        if (key !== 'launchers') {
+            settings.reset(key);
+        }
+    }
 }
 
 async function chooseIcon(window, settings) {

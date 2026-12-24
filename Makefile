@@ -5,7 +5,7 @@ PO_FILES = $(wildcard po/*.po)
 
 .PHONY: build
 build:
-	@gnome-extensions pack --force --extra-source=icon.png
+	@gnome-extensions pack --force --extra-source=icon.png --extra-source=launcherSettings.js
 	@echo "✓ Created $(PACKAGE)"
 
 .PHONY: install
