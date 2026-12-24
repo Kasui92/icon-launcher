@@ -14,6 +14,7 @@ It can be useful for opening alternative launchers (such as `rofi`, `wofi`, `wal
 
 - Download from the [Gnome Extension Website](https://extensions.gnome.org/extension/9134/icon-launcher/)
 - Built by yourself:
+
 ```bash
 git clone https://github.com/Kasui92/icon-launcher.git
 cd icon-launcher
@@ -23,6 +24,7 @@ make install
 ## Configuration
 
 Open extension preferences to customize:
+
 - Command to execute
 - Icon (PNG or SVG file)
 - Icon size
