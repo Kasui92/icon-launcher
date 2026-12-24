@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Icon Launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:59+0100\n"
+"POT-Creation-Date: 2026-12-24 17:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,116 +17,137 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: prefs.js:29
-msgid "Choose Icon…"
+#: prefs.js:31
+msgid "Add Icon"
 msgstr ""
 
-#: prefs.js:39
-msgid "Clear Custom Icon"
+#: prefs.js:42
+msgid "Icons"
 msgstr ""
 
 #: prefs.js:43
+msgid "Each icon in the top bar has its own settings"
+msgstr ""
+
+#: prefs.js:54
+#, javascript-format
+msgid "Icon %d"
+msgstr ""
+
+#: prefs.js:75
+msgid "Remove Icon"
+msgstr ""
+
+#: prefs.js:124
+msgid "Choose Icon…"
+msgstr ""
+
+#: prefs.js:134
+msgid "Clear Custom Icon"
+msgstr ""
+
+#: prefs.js:138
 msgid "Custom Icon"
 msgstr ""
 
-#: prefs.js:44
+#: prefs.js:139
 msgid "PNG or SVG file to use instead of the default icon"
 msgstr ""
 
-#: prefs.js:50
+#: prefs.js:145
 msgid "Icon Size"
 msgstr ""
 
-#: prefs.js:51 prefs.js:101 prefs.js:106
+#: prefs.js:146 prefs.js:196 prefs.js:201
 msgid "Size in pixels"
 msgstr ""
 
-#: prefs.js:55
+#: prefs.js:150
 msgid "Icon"
 msgstr ""
 
-#: prefs.js:56
+#: prefs.js:151
 msgid "Customize the icon appearance"
 msgstr ""
 
-#: prefs.js:68
+#: prefs.js:163
 msgid "Clear Custom Command"
 msgstr ""
 
-#: prefs.js:71
+#: prefs.js:166
 msgid "Custom Command"
 msgstr ""
 
-#: prefs.js:81
+#: prefs.js:176
 msgid "Command"
 msgstr ""
 
-#: prefs.js:83
+#: prefs.js:178
 msgid ""
 "Command to execute when clicking the icon. Leave empty to open the "
 "application grid."
 msgstr ""
 
-#: prefs.js:93
+#: prefs.js:188
 msgid "Location"
 msgstr ""
 
-#: prefs.js:95
+#: prefs.js:190
 msgid "Adjust the icon location within the selected panel position"
 msgstr ""
 
-#: prefs.js:100
+#: prefs.js:195
 msgid "Left Margin"
 msgstr ""
 
-#: prefs.js:105
+#: prefs.js:200
 msgid "Right Margin"
 msgstr ""
 
-#: prefs.js:110
+#: prefs.js:205
 msgid "Position"
 msgstr ""
 
-#: prefs.js:111
+#: prefs.js:206
 msgid "Customize the icon position in the top bar"
 msgstr ""
 
-#: prefs.js:123
+#: prefs.js:218
 msgid "Reset"
 msgstr ""
 
-#: prefs.js:134
+#: prefs.js:235
 msgid "Reset Preferences"
 msgstr ""
 
-#: prefs.js:135
-msgid "Clear all custom settings and restore default values"
+#: prefs.js:236
+msgid "Go back to a single icon with default settings"
 msgstr ""
 
-#: prefs.js:142
+#: prefs.js:243
 msgid "Panel Position"
 msgstr ""
 
-#: prefs.js:143
+#: prefs.js:244
 msgid "Choose where the icon appears in the top bar"
 msgstr ""
 
-#: prefs.js:144
+#: prefs.js:245
 msgid "Left"
 msgstr ""
 
-#: prefs.js:144
+#: prefs.js:245
 msgid "Center"
 msgstr ""
 
-#: prefs.js:144
+#: prefs.js:245
 msgid "Right"
 msgstr ""
 
-#: prefs.js:191
+#: prefs.js:301
 msgid "Select Icon"
 msgstr ""
 
-#: prefs.js:193
+#: prefs.js:303
 msgid "Image Files"
 msgstr ""

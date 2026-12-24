@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Icon Launcher\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:59+0100\n"
-"PO-Revision-Date: 2026-12-24 13:59+0100\n"
+"POT-Creation-Date: 2026-12-24 17:18+0100\n"
+"PO-Revision-Date: 2026-12-24 17:18+0100\n"
 "Last-Translator: Luca Pattocchio <15154851+Kasui92@users.noreply.github."
 "com>\n"
 "Language-Team: Italian\n"
@@ -17,51 +17,72 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: prefs.js:29
+#: prefs.js:31
+msgid "Add Icon"
+msgstr "Aggiungi icona"
+
+#: prefs.js:42
+msgid "Icons"
+msgstr "Icone"
+
+#: prefs.js:43
+msgid "Each icon in the top bar has its own settings"
+msgstr "Ogni icona nella barra superiore ha le proprie impostazioni"
+
+#: prefs.js:54
+#, javascript-format
+msgid "Icon %d"
+msgstr "Icona %d"
+
+#: prefs.js:75
+msgid "Remove Icon"
+msgstr "Rimuovi icona"
+
+#: prefs.js:124
 msgid "Choose Icon…"
 msgstr "Scegli icona…"
 
-#: prefs.js:39
+#: prefs.js:134
 msgid "Clear Custom Icon"
 msgstr "Rimuovi icona personalizzata"
 
-#: prefs.js:43
+#: prefs.js:138
 msgid "Custom Icon"
 msgstr "Icona personalizzata"
 
-#: prefs.js:44
+#: prefs.js:139
 msgid "PNG or SVG file to use instead of the default icon"
 msgstr "File PNG o SVG da usare al posto dell'icona predefinita"
 
-#: prefs.js:50
+#: prefs.js:145
 msgid "Icon Size"
 msgstr "Dimensione icona"
 
-#: prefs.js:51 prefs.js:101 prefs.js:106
+#: prefs.js:146 prefs.js:196 prefs.js:201
 msgid "Size in pixels"
 msgstr "Dimensione in pixel"
 
-#: prefs.js:55
+#: prefs.js:150
 msgid "Icon"
 msgstr "Icona"
 
-#: prefs.js:56
+#: prefs.js:151
 msgid "Customize the icon appearance"
 msgstr "Personalizza l'aspetto dell'icona"
 
-#: prefs.js:68
+#: prefs.js:163
 msgid "Clear Custom Command"
 msgstr "Rimuovi comando personalizzato"
 
-#: prefs.js:71
+#: prefs.js:166
 msgid "Custom Command"
 msgstr "Comando personalizzato"
 
-#: prefs.js:81
+#: prefs.js:176
 msgid "Command"
 msgstr "Comando"
 
-#: prefs.js:83
+#: prefs.js:178
 msgid ""
 "Command to execute when clicking the icon. Leave empty to open the "
 "application grid."
@@ -69,68 +90,66 @@ msgstr ""
 "Comando da eseguire al clic sull'icona. Lascia vuoto per aprire la griglia "
 "delle applicazioni."
 
-#: prefs.js:93
+#: prefs.js:188
 msgid "Location"
 msgstr "Ordine"
 
-#: prefs.js:95
+#: prefs.js:190
 msgid "Adjust the icon location within the selected panel position"
 msgstr "Regola l'ordine dell'icona all'interno della posizione selezionata"
 
-#: prefs.js:100
+#: prefs.js:195
 msgid "Left Margin"
 msgstr "Margine sinistro"
 
-#: prefs.js:105
+#: prefs.js:200
 msgid "Right Margin"
 msgstr "Margine destro"
 
-#: prefs.js:110
+#: prefs.js:205
 msgid "Position"
 msgstr "Posizione"
 
-#: prefs.js:111
+#: prefs.js:206
 msgid "Customize the icon position in the top bar"
 msgstr "Personalizza la posizione dell'icona nella barra superiore"
 
-#: prefs.js:123
+#: prefs.js:218
 msgid "Reset"
 msgstr "Ripristina"
 
-#: prefs.js:134
+#: prefs.js:235
 msgid "Reset Preferences"
 msgstr "Ripristina preferenze"
 
-#: prefs.js:135
-msgid "Clear all custom settings and restore default values"
-msgstr ""
-"Cancella tutte le impostazioni personalizzate e ripristina i valori "
-"predefiniti"
+#: prefs.js:236
+msgid "Go back to a single icon with default settings"
+msgstr "Torna a una sola icona con le impostazioni predefinite"
 
-#: prefs.js:142
+#: prefs.js:243
 msgid "Panel Position"
 msgstr "Posizione nel pannello"
 
-#: prefs.js:143
+#: prefs.js:244
 msgid "Choose where the icon appears in the top bar"
 msgstr "Scegli dove mostrare l'icona nella barra superiore"
 
-#: prefs.js:144
+#: prefs.js:245
 msgid "Left"
 msgstr "Sinistra"
 
-#: prefs.js:144
+#: prefs.js:245
 msgid "Center"
 msgstr "Centro"
 
-#: prefs.js:144
+#: prefs.js:245
 msgid "Right"
 msgstr "Destra"
 
-#: prefs.js:191
+#: prefs.js:301
 msgid "Select Icon"
 msgstr "Seleziona icona"
 
-#: prefs.js:193
+#: prefs.js:303
 msgid "Image Files"
 msgstr "File immagine"
