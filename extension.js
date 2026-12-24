@@ -1,230 +1,144 @@
-import St from 'gi://St';
-import GObject from 'gi://GObject';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
+import St from 'gi://St';
+
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Util from 'resource:///org/gnome/shell/misc/util.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
-import {
-    Extension,
-    gettext as _,
-} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-const TopbarButton = GObject.registerClass(
-    class TopbarButton extends PanelMenu.Button {
-        _init(extensionPath, settings) {
-            super._init(0.0, _('Topbar Icon'), false);
+class LauncherButton extends PanelMenu.Button {
+    static {
+        GObject.registerClass(this);
+    }
 
-            this._settings = settings;
-            this._extensionPath = extensionPath;
+    constructor(name, defaultIconPath, settings) {
+        super(0.0, null, true);
 
-            // Remove all default styling and behavior
-            this.remove_style_class_name('panel-button');
-            this._updateMargins();
-            this.reactive = true;
-            this.can_focus = false;
-            this.track_hover = false;
+        this._defaultIconPath = defaultIconPath;
+        this._settings = settings;
 
-            // Create icon
-            this._icon = this._createIcon();
+        // The placeholder menu would take over from an open one on hover
+        this.setMenu(null);
 
-            let box = new St.Bin({
-                style: 'padding: 0; margin: 0 0 0 0;',
-                child: this._icon,
-            });
+        // Show a bare icon, without the padding and highlight of panel buttons
+        this.remove_style_class_name('panel-button');
 
-            this.add_child(box);
+        // Leave input handling to the inner button
+        this.setSensitive(false);
 
-            // Force icon color to white
-            this._icon.set_style('-st-icon-style: symbolic;');
-            this._icon.add_style_class_name('system-status-icon');
+        this._icon = new St.Icon();
+        const button = new St.Button({
+            accessibleName: name,
+            child: this._icon,
+        });
+        button.connect('clicked', () => this._launch());
+        this.add_child(button);
 
-            // TODO: button-press-event is deprecated since GNOME 51;
-            // switch to Clutter.ClickGesture (mutter 49+) when dropping shell < 49.
-            this.connect('button-press-event', () => {
-                this._executeCommand();
-                return true;
-            });
+        this._syncIcon();
+        this._syncMargins();
 
-            // Listen for settings changes (only relevant keys)
-            this._settingsChangedIds = [];
-            this._settingsChangedIds.push(
-                this._settings.connect('changed::custom-icon-path', () =>
-                    this._updateIcon()
-                )
-            );
-            this._settingsChangedIds.push(
-                this._settings.connect('changed::icon-size', () =>
-                    this._updateIcon()
-                )
-            );
-            this._settingsChangedIds.push(
-                this._settings.connect('changed::margin-left', () =>
-                    this._updateMargins()
-                )
-            );
-            this._settingsChangedIds.push(
-                this._settings.connect('changed::margin-right', () =>
-                    this._updateMargins()
-                )
-            );
+        settings.connectObject(
+            'changed::custom-icon-path',
+            () => this._syncIcon(),
+            'changed::icon-size',
+            () => this._syncIcon(),
+            'changed::margin-left',
+            () => this._syncMargins(),
+            'changed::margin-right',
+            () => this._syncMargins(),
+            this
+        );
+    }
+
+    _syncIcon() {
+        this._icon.gicon = Gio.icon_new_for_string(this._getIconPath());
+        this._icon.iconSize = this._settings.get_int('icon-size');
+    }
+
+    _getIconPath() {
+        const customPath = this._settings.get_string('custom-icon-path');
+
+        if (!customPath) {
+            return this._defaultIconPath;
         }
 
-        _createIcon() {
-            const customIconPath =
-                this._settings.get_string('custom-icon-path');
-            const iconSize = this._settings.get_int('icon-size');
-
-            let iconPath = customIconPath || this._extensionPath + '/icon.png';
-
-            // Check if file exists
-            if (
-                customIconPath &&
-                !GLib.file_test(customIconPath, GLib.FileTest.EXISTS)
-            ) {
-                console.warn(
-                    `Custom icon not found: ${customIconPath}, using default`
-                );
-                iconPath = this._extensionPath + '/icon.png';
-            }
-
-            let gicon = Gio.icon_new_for_string(iconPath);
-
-            return new St.Icon({
-                gicon: gicon,
-                icon_size: iconSize,
-            });
+        if (!GLib.file_test(customPath, GLib.FileTest.EXISTS)) {
+            console.warn(`Custom icon not found: ${customPath}, using default`);
+            return this._defaultIconPath;
         }
 
-        _updateIcon() {
-            const customIconPath =
-                this._settings.get_string('custom-icon-path');
-            const iconSize = this._settings.get_int('icon-size');
+        return customPath;
+    }
 
-            let iconPath = customIconPath || this._extensionPath + '/icon.png';
+    _syncMargins() {
+        const left = this._settings.get_int('margin-left');
+        const right = this._settings.get_int('margin-right');
 
-            if (
-                customIconPath &&
-                !GLib.file_test(customIconPath, GLib.FileTest.EXISTS)
-            ) {
-                console.warn(
-                    `Custom icon not found: ${customIconPath}, using default`
-                );
-                iconPath = this._extensionPath + '/icon.png';
-            }
+        this.style = `margin: 0 ${right}px 0 ${left}px;`;
+    }
 
-            const gicon = Gio.icon_new_for_string(iconPath);
-            this._icon.set_gicon(gicon);
-            this._icon.set_icon_size(iconSize);
-        }
+    _launch() {
+        const command = this._settings.get_string('custom-command').trim();
 
-        _updateMargins() {
-            const marginLeft = this._settings.get_int('margin-left');
-            const marginRight = this._settings.get_int('margin-right');
-            this.style = `padding: 0; margin: 0 ${marginRight}px 0 ${marginLeft}px;`;
-        }
-
-        _executeCommand() {
-            try {
-                const commandString =
-                    this._settings.get_string('custom-command');
-
-                // If no custom command is set, open app grid as default
-                if (!commandString || commandString.trim() === '') {
-                    Main.overview.show();
-                    Main.overview.dash.showAppsButton.checked = true;
-                    return;
-                }
-
-                // Parse command string into array
-                const command = GLib.shell_parse_argv(commandString)[1];
-
-                Gio.Subprocess.new(command, Gio.SubprocessFlags.NONE);
-            } catch (e) {
-                console.error('Command execution error:', e);
-            }
-        }
-
-        destroy() {
-            if (this._settingsChangedIds) {
-                this._settingsChangedIds.forEach(id =>
-                    this._settings.disconnect(id)
-                );
-                this._settingsChangedIds = null;
-            }
-
-            if (this._icon) {
-                this._icon = null;
-            }
-
-            this._settings = null;
-            super.destroy();
+        if (command) {
+            Util.spawnCommandLine(command);
+        } else {
+            this._showAppGrid();
         }
     }
-);
+
+    _showAppGrid() {
+        // showApps() has no effect while the overview is already open
+        if (Main.overview.visible) {
+            Main.overview.dash.showAppsButton.checked = true;
+        } else {
+            Main.overview.showApps();
+        }
+    }
+}
 
 export default class IconLauncherExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
-        this._button = new TopbarButton(this.path, this._settings);
-
-        // Get panel position and location from settings
-        const position = this._settings.get_string('panel-position');
-        const location = this._settings.get_int('location');
-        Main.panel.addToStatusArea(
-            'icon-launcher',
-            this._button,
-            location,
-            position
-        );
-
-        // Listen for panel position and location changes
-        this._positionChangedId = this._settings.connect(
+        this._settings.connectObject(
             'changed::panel-position',
-            () => this._updatePanelPosition()
-        );
-        this._locationChangedId = this._settings.connect(
+            () => this._moveButton(),
             'changed::location',
-            () => this._updatePanelPosition()
+            () => this._moveButton(),
+            this
         );
-    }
 
-    _updatePanelPosition() {
-        if (this._button) {
-            // Remove button from current position
-            this._button.destroy();
-            this._button = null;
-        }
-
-        // Recreate button in new position with new location
-        this._button = new TopbarButton(this.path, this._settings);
-        const position = this._settings.get_string('panel-position');
-        const location = this._settings.get_int('location');
-        Main.panel.addToStatusArea(
-            'icon-launcher',
-            this._button,
-            location,
-            position
-        );
+        this._addButton();
     }
 
     disable() {
-        if (this._positionChangedId) {
-            this._settings.disconnect(this._positionChangedId);
-            this._positionChangedId = null;
-        }
+        this._settings.disconnectObject(this);
+        this._settings = null;
 
-        if (this._locationChangedId) {
-            this._settings.disconnect(this._locationChangedId);
-            this._locationChangedId = null;
-        }
+        this._button.destroy();
+        this._button = null;
+    }
 
-        if (this._button) {
-            this._button.destroy();
-            this._button = null;
-        }
+    _addButton() {
+        this._button = new LauncherButton(
+            this.metadata.name,
+            `${this.path}/icon.png`,
+            this._settings
+        );
 
-        if (this._settings) {
-            this._settings = null;
-        }
+        Main.panel.addToStatusArea(
+            'icon-launcher',
+            this._button,
+            this._settings.get_int('location'),
+            this._settings.get_string('panel-position')
+        );
+    }
+
+    // The panel can only place a button when adding it
+    _moveButton() {
+        this._button.destroy();
+        this._addButton();
     }
 }
